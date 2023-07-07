@@ -52,7 +52,7 @@ For actions that involve adjusting a knob:
 
     * 0-64: nudge down
     * 64-127: nudge up
-    * For speed, the value within these ranges is remapped to a Mixxx engine timer repeat value such that larger values correspond to shorter repeats. 
+    * The nudge action is controlled by a Mixxx timer. For speed, the value within these ranges is remapped to a Mixxx engine timer repeat value such that larger values correspond to shorter repeats. 
 
 ### Questions
 
