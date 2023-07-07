@@ -47,13 +47,12 @@ For actions that involve changing a single value in the Mixxx system:
 For actions that involve adjusting a knob:
 * The status byte is set with code 0x9. The actions are separated into nudge and cancel actions, to start and stop turning a knob.
 * For cancel messages, data byte 1 contains the deck, if needed, and data byte is ignored.
-* Nudge messages need to include both a direction and an intensity (Mixxx provides [helpful](https://manual.mixxx.org/2.3/en/chapters/appendix/mixxx_controls.html#controlpotmeter-controls) small and large adjustment controls).
-* Data byte 2 encodes both of these parameters in the following way (parity -> direction, value -> intensity):
+* Nudge messages encode direction and speed into one value (Mixxx provides [helpful](https://manual.mixxx.org/2.3/en/chapters/appendix/mixxx_controls.html#controlpotmeter-controls) small adjustment controls).
+* Data byte 2 encodes these parameters in the following way:
 
-    * 0: nudge down, small
-    * 1: nudge up, small
-    * 2: nudge down, large
-    * 3: nudge up, large
+    * 0-64: nudge down
+    * 64-127: nudge up
+    * For speed, the value within these ranges is remapped to a Mixxx engine timer repeat value such that larger values correspond to shorter repeats. 
 
 ### Questions
 
