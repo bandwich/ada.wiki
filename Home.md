@@ -56,7 +56,7 @@ For actions that involve adjusting a knob:
 
 ### Questions
 
-Ada can also request values from Mixxx. These signals are sent with code 0xb, and Mixxx sends answers back with code 0x8. 
+Ada can also request values from Mixxx. These signals are sent with status 0xb, and Mixxx sends answers back with status 0x8. 
 
 ```
 gain: (): MidiMessage => [0xb0, 0, 0],
