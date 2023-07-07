@@ -68,7 +68,7 @@ duration: (deck: Deck): MidiMessage => [0xb5, deck, 0]
 ...
 ```
 
-With this setup, most of the logic for the Mixxx controller is taken care of already. The [controller mapping](https://github.com/bandwich/ada-mixxx-controller/blob/main/AutoController.midi.xml) handles matching on status and controller bytes and also provides a handy group parameter that is used to indicate the exact Mixxx control. The [script (AutoController)](https://github.com/bandwich/ada-mixxx-controller/blob/main/AutoController.js) is responsible for decoding the representations and directly interacting with the Mixxx engine.
+With this setup, most of the logic for the Mixxx controller is taken care of already. The [controller mapping](https://github.com/bandwich/ada-mixxx-controller/blob/main/AutoController.midi.xml) handles matching on status and controller bytes and also provides a handy group parameter that is used to indicate the exact Mixxx control. The [script (AutoController)](https://github.com/bandwich/ada-mixxx-controller/blob/main/AutoController.js) is responsible for decoding the MIDI representations and directly interacting with the Mixxx engine.
 
 This representation of signals is a work in progress and may require adjustment to more finely tune Ada. It is important that any signals Ada outputs happen on different status codes than any that may Mixxx use, to bypass any interference logic entirely. 
 
